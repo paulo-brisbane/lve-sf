@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos</title>
+  <script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <link rel="stylesheet" href="/assets/css/base.css">
+</head>
+<body class="min-h-screen text-slate-800 dark:text-slate-100">
+
+  <header class="site-header shadow-sm">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+      <div id="site-logo" class="flex items-baseline gap-1 font-bold tracking-tight"></div>
+      <a href="/assets/html/client-portal.html" class="text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300">
+        <span>&larr;</span> <span data-i18n="back_to_portal">Back to portal</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl space-y-6 p-6">
+
+    <!-- Upload -->
+    <section class="space-y-4 rounded-2xl bg-[var(--card-bg)] p-6 shadow-lg dark:bg-slate-800">
+      <div>
+        <h1 data-i18n="videos_title" class="text-2xl font-semibold">Videos</h1>
+        <p data-i18n="videos_upload_description" class="text-sm text-slate-500 dark:text-slate-400">Upload a video up to 2 GB.</p>
+      </div>
+
+      <form id="upload-form" class="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <input id="video-file" type="file" accept="video/*"
+          class="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100">
+        <button id="upload-btn" type="submit" data-i18n="videos_upload_button"
+          class="rounded-lg bg-[var(--button-bg)] px-5 py-2 font-semibold text-white hover:bg-[var(--hover-bg)] disabled:opacity-50">
+          Upload
+        </button>
+      </form>
+
+      <div id="upload-progress" class="hidden space-y-1">
+        <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+          <div id="upload-bar" class="h-2 rounded-full bg-indigo-600 transition-all" style="width: 0%"></div>
+        </div>
+        <p id="upload-percent" class="text-sm text-slate-500 dark:text-slate-400">0%</p>
+      </div>
+
+      <p id="upload-message" role="status" class="hidden text-sm"></p>
+    </section>
+
+    <!-- List -->
+    <section class="space-y-4 rounded-2xl bg-[var(--card-bg)] p-6 shadow-lg dark:bg-slate-800">
+      <div class="flex items-center justify-between">
+        <h2 data-i18n="videos_list_title" class="text-lg font-semibold">Your videos</h2>
+        <button id="refresh-btn" type="button" data-i18n="videos_refresh"
+          class="text-sm font-medium text-indigo-600 hover:underline">Refresh</button>
+      </div>
+
+      <p id="list-error" class="hidden text-sm text-red-600"></p>
+      <p id="list-empty" data-i18n="videos_empty" class="hidden text-sm text-slate-500 dark:text-slate-400">No videos uploaded yet.</p>
+
+      <div class="overflow-x-auto">
+        <table id="video-table" class="hidden w-full text-left text-sm">
+          <thead class="border-b border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <tr>
+              <th data-i18n="videos_col_file" class="py-2 pr-4 font-medium">File</th>
+              <th data-i18n="videos_col_size" class="py-2 pr-4 font-medium">Size</th>
+              <th data-i18n="videos_col_type" class="py-2 pr-4 font-medium">Type</th>
+              <th data-i18n="videos_col_status" class="py-2 font-medium">Status</th>
+            </tr>
+          </thead>
+          <tbody id="video-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/assets/js/pages/videos.js"></script>
+  <script type="module" src="/assets/js/ui/logo.js"></script>
+  <script type="module" src="/assets/js/ui/theme.js"></script>
+
+</body>
+</html>
